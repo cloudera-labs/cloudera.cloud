@@ -129,6 +129,13 @@ attributes:
     support: full
   platform:
     platforms: all
+seealso:
+  - module: cloudera.cloud.compute_info
+    description: >-
+      Read-only lookup of compute clusters. Use C(default=true) to get the
+      default cluster of an environment without initializing one.
+  - module: cloudera.cloud.compute
+    description: Create and delete non-default (externalized) compute clusters.
 """
 
 EXAMPLES = r"""
