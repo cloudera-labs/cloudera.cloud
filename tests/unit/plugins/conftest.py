@@ -1271,14 +1271,12 @@ def disposable_ml_workspace(
             )
 
 
-
 ##
 # Compute (externalized compute clusters)
 ##
 
 
 @pytest.fixture(scope="session")
-
 def compute_client() -> CdpComputeClient:
     """Provide a live Compute client, skipping when credentials are absent."""
     api_client = CdpTestClient(
@@ -1462,9 +1460,11 @@ def cleanup_compute_cluster_class(
     """
     yield from _compute_cluster_cleanup(compute_client)
 
+
 ##
 # Data Flow (DF) Service
 ##
+
 
 def df_client(test_cdp_client) -> CdpDfClient:
     """Provide a live Data Flow client, skipping when credentials are absent."""
@@ -1568,4 +1568,3 @@ def df_service_disable(df_client) -> Generator[Callable[[str], None], None, None
 
     for service_crn in crns:
         _disable_df_service(df_client, service_crn)
-
